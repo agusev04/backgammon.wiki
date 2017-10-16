@@ -1,10 +1,11 @@
-1. Entering to game.
+## 1. Entering to game.
 
-1.1. Request: EnterMessege
+
+### 1.1. Request: EnterMessege
 
 To enter game client side send EnterMessage JSON object
 
-Parameters:
+#### Parameters:
 * CLASS_NAME
 * userName
 
@@ -12,11 +13,11 @@ Example:
 
 {"CLASS_NAME": "EnterMessege", "userName": "Ivan"}
 
-1.2. Response: <a id="gs">GameState</a>
+### 1.2. Response: <a id="gs">GameState</a>
 
 Server send client's chips' color and position.
 
-Parameters:
+#### Parameters:
 
 * CLASS_NAME
 * chips' color (see below)
@@ -26,11 +27,11 @@ Example:
 
 {"CLASS_NAME": "GameState", "color":1, "position": ?????????}
 
-1.3. Response: GameStart
+### 1.3. Response: GameStart
 
 Server send users name's opponent.
 
-Parameters:
+#### Parameters:
 * CLASS_NAME
 * userName
 
@@ -40,11 +41,11 @@ Example:
 
 //Object is equal EnterMessage (CLASS_NAMEs are dif)??????
 
-2. Game
+## 2. Game
 
-2.1. Request: ThrowCube
+### 2.1. Request: ThrowCube
 
-Parameters:
+#### Parameters:
 
 * CLASS_NAME
 
@@ -52,11 +53,11 @@ Example:
 
 {"CLASS_NAME":"ThrowCube"}
 
-2.2 Response: CubeValue
+### 2.2 Response: CubeValue
 
 Send clients cube's value.
 
-Parameters:
+#### Parameters:
 *CLASS_NAME
 *cubeValue1
 *cubeValue2
@@ -65,11 +66,11 @@ Example:
 
 {"CLASS_NAME": "CubeValue", "cubeValue1":5, "cubeValue2":5}
 
-2.3. Response: PossiblePositions
+### 2.3. Response: PossiblePositions
 
 Send to client side possible positions
 
-Parameters:
+#### Parameters:
 *CLASS_NAME
 *positionQuantity
 *possiblePositions
@@ -78,13 +79,13 @@ Exapmle:
 
 {"CLASS_NAME":"PossiblePosition", "positionQuantity": 3, "possiblePositions": [[5,4],[4,5],[6,9]]}
 
-2.4.Request: MoveChip
+### 2.4.Request: MoveChip
 
 Client side send old and new chip's position
 
  //как ведет себя клиент игрока, который ходит? он меняет игровое поле у себя или ждет изменений от сервера?????
 
-Parameters:
+#### Parameters:
 *CLASS_NAME
 *oldPosition
 *newPosition
@@ -93,11 +94,11 @@ Exapmle:
 
 {"CLASS_NAME":"MoveChip", "oldPosition": 3, "newPosition": 6}
 
-2.5. Response: ChangeTable
+### 2.5. Response: ChangeTable
 
 Server send to client side table's changes. Client side moves chips.
 
-Parameters:
+#### Parameters:
 *CLASS_NAME
 *oldPosition
 *newPosition
@@ -110,9 +111,9 @@ Exapmle:
 
 // пакеты. можно объединить и сделать CLASS_NAME одинаковым????
 
-2.3. Response: FinalMessage
+### 2.3. Response: FinalMessage
 
-Parameters:
+#### Parameters:
 *CLASS_NAME
 *userName: name of winner 
 
@@ -120,11 +121,11 @@ Exapmle:
 
 {"CLASS_NAME":"FinalMessage", "userName": "Bill"} 
 
-3. New game
+## 3. New game
 
-3.1 Request: SolutionMessage
+### 3.1 Request: SolutionMessage
 
-Parameters:
+#### Parameters:
 *CLASS_NAME
 *solution: yes or no
 
@@ -132,4 +133,4 @@ Exapmle:
 
 {"CLASS_NAME":"SolutionMessage", "solution": yes} 
 
-3.2 Response: <a href="#gs">GameState</a>
+### 3.2 Response: <a href="#gs">GameState</a>
