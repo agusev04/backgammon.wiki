@@ -25,7 +25,8 @@ Parameters:
 * userName
 
 Example:
-{"CLASS_NAME":"GameStart", "userName":"Bill"} //Object is equal EnterMessage (CLASS_NAMEs are dif)
+{"CLASS_NAME":"GameStart", "userName":"Bill"} 
+//Object is equal EnterMessage (CLASS_NAMEs are dif)??????
 
 2. Game
 2.1. Request: ThrowCube
@@ -55,7 +56,8 @@ Exapmle:
 {"CLASS_NAME":"PossiblePosition", "positionQuantity": 3, "possiblePositions": [[5,4],[4,5],[6,9]]}
 
 2.4.Request: MoveChip
-Client side send old and new chip's position //как ведет себя клиент игрока, который ходит? он меняет игровое поле у //или ждет изменений от сервера?????
+Client side send old and new chip's position
+ //как ведет себя клиент игрока, который ходит? он меняет игровое поле у себя или ждет изменений от сервера?????
 Parameters:
 *CLASS_NAME
 *oldPosition
@@ -72,7 +74,9 @@ Parameters:
 *newPosition
 
 Exapmle:
-{"CLASS_NAME":"ChangeTable", "oldPosition": 3, "newPosition": 6} // клиент и сервер отсылают друг другу одинаковые //пакеты. можно объединить и сделать CLASS_NAME одинаковым????
+{"CLASS_NAME":"ChangeTable", "oldPosition": 3, "newPosition": 6} 
+// клиент и сервер отсылают друг другу одинаковые
+// пакеты. можно объединить и сделать CLASS_NAME одинаковым????
 
 2.3. Response: FinalMessage
 Parameters:
@@ -91,4 +95,4 @@ Parameters:
 Exapmle:
 {"CLASS_NAME":"SolutionMessage", "solution": yes} 
 
-3.2 Response: <a href="gs">GameState
+3.2 Response: <a href="gs">GameState</a>
