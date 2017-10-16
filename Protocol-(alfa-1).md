@@ -59,9 +59,9 @@ Send clients cube's value.
 
 #### Parameters:
 
-*CLASS_NAME
-*cubeValue1
-*cubeValue2
+* CLASS_NAME
+* cubeValue1
+* cubeValue2
 
 Example:
 
@@ -73,13 +73,13 @@ Send to client side possible positions
 
 #### Parameters:
 
-*CLASS_NAME
-*positionQuantity
-*possiblePositions
+* CLASS_NAME
+* positionQuantity
+* possiblePositions
 
 Exapmle:
 
-{"CLASS_NAME":"PossiblePosition", "positionQuantity": 3, "possiblePositions": [[5,4],[4,5],[6,9]]}
+{"CLASS_NAME":"PossiblePosition", "positionQuantity": 3, "possiblePositions": [ [5,4],[4,5],[6,9] ]}
 
 ### 2.4.Request: MoveChip
 
@@ -89,9 +89,9 @@ Client side send old and new chip's position
 
 #### Parameters:
 
-*CLASS_NAME
-*oldPosition
-*newPosition
+* CLASS_NAME
+* oldPosition
+* newPosition
 
 Exapmle:
 
@@ -103,9 +103,9 @@ Server send to client side table's changes. Client side moves chips.
 
 #### Parameters:
 
-*CLASS_NAME
-*oldPosition
-*newPosition
+* CLASS_NAME
+* oldPosition
+* newPosition
 
 Exapmle:
 
@@ -119,8 +119,8 @@ Exapmle:
 
 #### Parameters:
 
-*CLASS_NAME
-*userName: name of winner 
+* CLASS_NAME
+* userName: name of winner 
 
 Exapmle:
 
@@ -132,8 +132,8 @@ Exapmle:
 
 #### Parameters:
 
-*CLASS_NAME
-*solution: yes or no
+* CLASS_NAME
+* solution: yes or no
 
 Exapmle:
 
