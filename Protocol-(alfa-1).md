@@ -20,16 +20,18 @@ Server send client's chips' color and position.
 #### Parameters:
 
 * CLASS_NAME
-* color (see below)
-* position (see below)
+* myPositions 
+* enemyPositions 
 
 Example:
 
-{"CLASS_NAME": "GameState", "color":1, "position": ?????????}
+{"CLASS_NAME": "GameState", "myPositions": ?????????, "enemyPositions":?????????} 
+
+Михаил, как можно представить позиции? можно пятнадцать значений кинуть, которые будут повторятся 1, 1, 1, 2, 2,2 и тд. можно кидать массив из элементов: позиция-число фишек в ней. можно элемент закодировать допустим так 2403 - 24 позиция, 3 фишки
 
 ### 1.3. Response: GameStart
 
-Server send users name's opponent.
+Server send to users name's opponent.
 
 #### Parameters:
 * CLASS_NAME
@@ -38,8 +40,6 @@ Server send users name's opponent.
 Example:
 
 {"CLASS_NAME":"GameStart", "userName":"Bill"} 
-
-//Object is equal EnterMessage (CLASS_NAMEs are dif)??????
 
 ## 2. Game
 
