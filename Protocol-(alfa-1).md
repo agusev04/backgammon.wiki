@@ -37,6 +37,7 @@ Parameters:
 Example:
 
 {"CLASS_NAME":"GameStart", "userName":"Bill"} 
+
 //Object is equal EnterMessage (CLASS_NAMEs are dif)??????
 
 2. Game
@@ -131,4 +132,4 @@ Exapmle:
 
 {"CLASS_NAME":"SolutionMessage", "solution": yes} 
 
-3.2 Response: <a href="gs">GameState</a>
+3.2 Response: <a href="#gs">GameState</a>
