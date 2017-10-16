@@ -58,6 +58,7 @@ Example:
 Send clients cube's value.
 
 #### Parameters:
+
 *CLASS_NAME
 *cubeValue1
 *cubeValue2
@@ -71,6 +72,7 @@ Example:
 Send to client side possible positions
 
 #### Parameters:
+
 *CLASS_NAME
 *positionQuantity
 *possiblePositions
@@ -86,6 +88,7 @@ Client side send old and new chip's position
  //как ведет себя клиент игрока, который ходит? он меняет игровое поле у себя или ждет изменений от сервера?????
 
 #### Parameters:
+
 *CLASS_NAME
 *oldPosition
 *newPosition
@@ -99,6 +102,7 @@ Exapmle:
 Server send to client side table's changes. Client side moves chips.
 
 #### Parameters:
+
 *CLASS_NAME
 *oldPosition
 *newPosition
@@ -114,6 +118,7 @@ Exapmle:
 ### 2.3. Response: FinalMessage
 
 #### Parameters:
+
 *CLASS_NAME
 *userName: name of winner 
 
@@ -126,6 +131,7 @@ Exapmle:
 ### 3.1 Request: SolutionMessage
 
 #### Parameters:
+
 *CLASS_NAME
 *solution: yes or no
 
