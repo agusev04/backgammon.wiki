@@ -7,6 +7,7 @@ Parameters:
 
 Example:
 {"CLASS_NAME": "EnterMessege", "userName": "Ivan"}
+
 1.2. Response: GameState
 Server send client's chips' color and position.
 Parameters:
@@ -16,6 +17,7 @@ Parameters:
 
 Example:
 {"CLASS_NAME": "GameState", "color":1, "position": ?????????}
+
 1.3. Response: GameStart
 Server send users name's opponent.
 Parameters:
