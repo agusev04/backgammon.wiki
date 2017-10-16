@@ -75,7 +75,7 @@ Parameters:
 
 Exapmle:
 
-{"CLASS_NAME":"PossiblePosition", "positionQuantity": 3, "possiblePositions": [[5,4],[4,5],[6,9]]}
+{"CLASS_NAME":"PossiblePosition", "positionQuantity": 3, "possiblePositions":[[5,4],[4,5],[6,9]]}
 
 2.4.Request: MoveChip
 
