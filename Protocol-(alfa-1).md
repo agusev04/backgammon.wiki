@@ -1,4 +1,4 @@
-1. Entering to game. 
+1. Entering to game.
 1.1. Request: EnterMessege
 To enter game client side send EnterMessage JSON object
 Parameters:
