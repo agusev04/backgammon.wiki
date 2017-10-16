@@ -20,8 +20,8 @@ Server send client's chips' color and position.
 #### Parameters:
 
 * CLASS_NAME
-* chips' color (see below)
-* chips' position (see below)
+* color (see below)
+* position (see below)
 
 Example:
 
