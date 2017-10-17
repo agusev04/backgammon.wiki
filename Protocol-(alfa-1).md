@@ -6,7 +6,7 @@
 To enter game client side send EnterMessage JSON object
 
 #### Parameters:
-* CLASS_NAME
+* <a href = "#cl_nm">CLASS_NAME </a>
 * userName
 
 Example:
