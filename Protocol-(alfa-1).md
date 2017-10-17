@@ -7,7 +7,7 @@ To enter game client side send EnterMessage JSON object
 
 #### Parameters:
 * <a href = "#cl_nm">CLASS_NAME </a>
-* userName
+* <a href = "#uName">userName </a>
 
 Example:
 
@@ -33,7 +33,7 @@ Server send to users name's opponent.
 
 #### Parameters:
 * <a href = "#cl_nm">CLASS_NAME</a>
-* userName
+* <a href = "#uName">userName </a>
 
 Example:
 
@@ -111,7 +111,7 @@ Exapmle:
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* userName: name of winner 
+* <a href = "#uName"> userName </a>: name of winner 
 
 Exapmle:
 
@@ -194,4 +194,4 @@ XX - old <a href= "#pos">position</a>.
 
 YY - new <a href = "#pos">position</a>.
 
-Example: 504 - old position - 5, new position 4.
+Example: 504: old position - 5, new position - 4.
