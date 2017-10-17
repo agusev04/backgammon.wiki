@@ -148,8 +148,6 @@ Server use this field for parsing JSON object.
 
 String
 
-Can contain utf-8 chars.
-
 Name of the user.
 
 #### <a id="poss"> Positon and chips </a>
@@ -164,7 +162,7 @@ XX - <a href="#pos">position </a> (field).
 
 Y - quantity.
 
-#### <a id="cube"> cubeValue</a> 
+#### <a id="cube"> cubeValueS</a> 
 
 Whole two-valued number.
 
