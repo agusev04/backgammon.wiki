@@ -124,7 +124,7 @@ Exapmle:
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* solution: yes or no
+* solution: boolean
 
 Exapmle:
 
