@@ -58,7 +58,7 @@ Send clients cube's value.
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* cubeValues
+* <a href = "#cube"> cubeValues</a>
 
 Example:
 
@@ -72,11 +72,11 @@ Send to client side possible positions
 
 * <a href = "#cl_nm">CLASS_NAME</a>
 * positionQuantity
-* possiblePositions
+* <a href="#posPos">possiblePositions</a>
 
 Exapmle:
 
-{"CLASS_NAME":"PossiblePositions", "positionQuantity": 3, "possiblePositions": [ [504],[405],[609], [2023] ]}
+{"CLASS_NAME":"PossiblePositions", "positionQuantity": 4, "possiblePositions": [ [504],[405],[609], [2023] ]}
 
 ### 2.4.Request: MoveChip
 
@@ -87,7 +87,7 @@ Client side send old and new chip's position
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* Positions
+* <a href ="#pos"> Positions </a>
 
 Exapmle:
 
@@ -100,11 +100,11 @@ Server send to client side table's changes. Client side moves chip.
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* Positions
+* <a href = "#pos">Positions</a>
 
 Exapmle:
 
-{"CLASS_NAME":"ChangeTable", "oldPosition": 3, "newPosition": 6} 
+{"CLASS_NAME":"ChangeTable", "Positions": 306} 
 
 ### 2.3. Response: FinalMessage
 
