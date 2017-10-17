@@ -19,7 +19,7 @@ Server send client's chips' color and position.
 
 #### Parameters:
 
-* CLASS_NAME
+* <a href = "#cl_nm">CLASS_NAME</a>
 * myPositions 
 * enemyPositions 
 
@@ -27,14 +27,12 @@ Example:
 
 {"CLASS_NAME": "GameState", "myPositions": ?????????, "enemyPositions":?????????} 
 
-Михаил, как можно представить позиции? можно пятнадцать значений кинуть, которые будут повторятся 1, 1, 1, 2, 2,2 и тд. можно кидать массив из элементов: позиция-число фишек в ней. можно элемент закодировать допустим так 2403 - 24 позиция, 3 фишки
-
 ### 1.3. Response: GameStart
 
 Server send to users name's opponent.
 
 #### Parameters:
-* CLASS_NAME
+* <a href = "#cl_nm">CLASS_NAME</a>
 * userName
 
 Example:
@@ -47,7 +45,7 @@ Example:
 
 #### Parameters:
 
-* CLASS_NAME
+* <a href = "#cl_nm">CLASS_NAME</a>
 
 Example:
 
@@ -59,13 +57,12 @@ Send clients cube's value.
 
 #### Parameters:
 
-* CLASS_NAME
-* cubeValue1
-* cubeValue2
+* <a href = "#cl_nm">CLASS_NAME</a>
+* cubeValues
 
 Example:
 
-{"CLASS_NAME": "CubeValue", "cubeValue1":5, "cubeValue2":5}
+{"CLASS_NAME": "CubeValue", "cubeValues":56}
 
 ### 2.3. Response: PossiblePositions
 
@@ -73,13 +70,13 @@ Send to client side possible positions
 
 #### Parameters:
 
-* CLASS_NAME
+* <a href = "#cl_nm">CLASS_NAME</a>
 * positionQuantity
 * possiblePositions
 
 Exapmle:
 
-{"CLASS_NAME":"PossiblePositions", "positionQuantity": 3, "possiblePositions": [ [5,4],[4,5],[6,9] ]}
+{"CLASS_NAME":"PossiblePositions", "positionQuantity": 3, "possiblePositions": [ [504],[405],[609], [2023] ]}
 
 ### 2.4.Request: MoveChip
 
@@ -89,13 +86,12 @@ Client side send old and new chip's position
 
 #### Parameters:
 
-* CLASS_NAME
-* oldPosition
-* newPosition
+* <a href = "#cl_nm">CLASS_NAME</a>
+* Positions
 
 Exapmle:
 
-{"CLASS_NAME":"MoveChip", "oldPosition": 3, "newPosition": 6}
+{"CLASS_NAME":"MoveChip", "Positions": 306}
 
 ### 2.5. Response: ChangeTable
 
@@ -103,9 +99,8 @@ Server send to client side table's changes. Client side moves chip.
 
 #### Parameters:
 
-* CLASS_NAME
-* oldPosition
-* newPosition
+* <a href = "#cl_nm">CLASS_NAME</a>
+* Positions
 
 Exapmle:
 
@@ -115,7 +110,7 @@ Exapmle:
 
 #### Parameters:
 
-* CLASS_NAME
+* <a href = "#cl_nm">CLASS_NAME</a>
 * userName: name of winner 
 
 Exapmle:
@@ -128,7 +123,7 @@ Exapmle:
 
 #### Parameters:
 
-* CLASS_NAME
+* <a href = "#cl_nm">CLASS_NAME</a>
 * solution: yes or no
 
 Exapmle:
