@@ -20,8 +20,8 @@ Server send client's chips' color and position.
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* myPositions 
-* enemyPositions 
+* <a href = "#poss">myPositions </a>
+* <a href = "#poss">enemyPositions </a>
 
 Example:
 
@@ -87,7 +87,7 @@ Client side send old and new chip's position
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* <a href ="#pos"> Positions </a>
+* <a href ="#posPos"> Positions </a>
 
 Exapmle:
 
@@ -100,7 +100,7 @@ Server send to client side table's changes. Client side moves chip.
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* <a href = "#pos">Positions</a>
+* <a href = "#posPos">Positions</a>
 
 Exapmle:
 
@@ -160,7 +160,7 @@ Number contain information about quantity of chips in concrete field
 
 General form: XXY
 
-XX - position (field).
+XX - <a href="#pos">position </a> (field).
 
 Y - quantity.
 
@@ -190,8 +190,8 @@ Number contain information about values of move. first two numeral is old positi
 
 General form: XXYY
 
-XX - old position.
+XX - old <a href= "#pos">position</a>.
 
-YY - new position.
+YY - new <a href = "#pos">position</a>.
 
 Example: 504 - old position - 5, new position 4.
