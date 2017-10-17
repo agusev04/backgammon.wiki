@@ -25,7 +25,7 @@ Server send client's chips' color and position.
 
 Example:
 
-{"CLASS_NAME": "GameState", "myPositions": ?????????, "enemyPositions":?????????} 
+{"CLASS_NAME": "GameState", "myPositions": [ 103, 305, 2404, 2103], "enemyPositions":[ 403, 905, 1803, 1604]} 
 
 ### 1.3. Response: GameStart
 
@@ -152,7 +152,7 @@ Can contain utf-8 chars.
 
 Name of the user.
 
-#### <a id="poss"> Positions </a>
+#### <a id="poss"> Positon and chips </a>
 
 Array of whole three- or two-valued numbers.
 
@@ -182,7 +182,7 @@ Whole number from 0 to 27:
 
 27 - black wait point
 
-#### <a id = "posPos"> Possible Positions </a>
+#### <a id = "posPos"> Positions </a>
 
 Array of whole four-valued of three-valued numbers.
 
