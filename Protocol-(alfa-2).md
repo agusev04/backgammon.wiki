@@ -12,8 +12,6 @@ To enter game client side send Enter JSON object
 
 Example:  {"CLASS_NAME": "GameState", "myUserName": "Ivan"}
 
-{"CLASS_NAME": "Enter", "userName": "Ivan", "myPositions": [ 103, 305, 2404, 2103], "enemyPositions":[ 403, 905, 1803, 1604] , "cubeValues": 0, "color": 0}
-
 ### 1.2. Response: <a id="gs">GameState</a>
 
 #### Parameters:
