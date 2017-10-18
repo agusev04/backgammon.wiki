@@ -1,31 +1,35 @@
 ## 1. Entering to game.
 
 
-### 1.1. Request: EnterMessege
+### 1.1. Request: Enter
 
 To enter game client side send EnterMessage JSON object
 
 #### Parameters:
 * <a href = "#cl_nm">CLASS_NAME </a>
-* <a href = "#uName">userName </a>
+* <a href = "#uName">myUserName </a>
+* <a href = "#poss">myPositions </a>
+* <a href = "#poss">enemyPositions </a>
+* <a href = "#cube">cubeValues </a>
+* color
 
 Example:
 
-{"CLASS_NAME": "EnterMessege", "userName": "Ivan"}
+{"CLASS_NAME": "EnterMessege", "userName": "Ivan", "myPositions": [ 103, 305, 2404, 2103], "enemyPositions":[ 403, 905, 1803, 1604] , "cubeValues": 0, "color": 0}
 
 ### 1.2. Response: <a id="gs">GameState</a>
 
-Server send client's chips' color and position.
+Server change state and send name of opponent.
 
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* <a href = "#poss">myPositions </a>
-* <a href = "#poss">enemyPositions </a>
+* <a href = "#uNmae">enemyUserName</a>
+
 
 Example:
 
-{"CLASS_NAME": "GameState", "myPositions": [ 103, 305, 2404, 2103], "enemyPositions":[ 403, 905, 1803, 1604]} 
+{"CLASS_NAME": "GameState", } 
 
 ### 1.3. Response: GameStart
 
@@ -156,11 +160,11 @@ Array of whole three- or two-valued numbers.
 
 Number contain information about quantity of chips in concrete field
 
-General form: XXY
+General form: XXYY
 
 XX - <a href="#pos">position </a> (field).
 
-Y - quantity.
+YY - quantity.
 
 #### <a id="cube"> cubeValueS</a> 
 
@@ -193,3 +197,10 @@ XX - old <a href= "#pos">position</a>.
 YY - new <a href = "#pos">position</a>.
 
 Example: 504: old position - 5, new position - 4.
+
+#### <a id = "col"> Color </a>
+
+Color of chip.
+
+0 - white chip.
+1 - black chip.
