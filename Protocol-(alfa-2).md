@@ -125,7 +125,7 @@ Exapmle:
 
 Exapmle:
 
-{"CLASS_NAME":"Solution", "solution": yes} 
+{"CLASS_NAME":"Solution", "solution": true} 
 
 ### 3.2 Response: <a href="#gs">GameState</a>
 
