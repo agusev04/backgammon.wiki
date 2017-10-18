@@ -21,8 +21,9 @@ Example:  {"CLASS_NAME": "GameState", "myUserName": "Ivan"}
 * <a href = "#poss">enemyPositions </a>
 * <a href = "#cube">cubeValues </a>
 * <a href = "#col">color </a>
+* <a href = "#turn">turn </a>
 
-Example: {"CLASS_NAME": "GameState", "myPositions": [ 103, 305, 2404, 2103 ], "enemyPositions":[ 403, 905, 1803, 1604 ] , "cubeValues": 0, "color": 0}
+Example: {"CLASS_NAME": "GameState", "myPositions": [ 103, 305, 2404, 2103 ], "enemyPositions":[ 403, 905, 1803, 1604 ] , "cubeValues": 0, "color": 0, "turn": true}
 
 ### 1.3. Response: GameStart
 
@@ -155,9 +156,9 @@ Number contain information about quantity of chips in concrete field
 
 General form: XXYY
 
-XX - <a href="#pos">position </a> (field).
+* XX - <a href="#pos">position </a> (field).
 
-YY - quantity.
+* YY - quantity.
 
 #### <a id="cube"> cubeValueS</a> 
 
@@ -185,9 +186,9 @@ Number contain information about values of move. first two numeral is old positi
 
 General form: XXYY
 
-XX - old <a href= "#pos">position</a>.
+* XX - old <a href= "#pos">position</a>.
 
-YY - new <a href = "#pos">position</a>.
+* YY - new <a href = "#pos">position</a>.
 
 Example: 504: old position - 5, new position - 4.
 
@@ -195,5 +196,13 @@ Example: 504: old position - 5, new position - 4.
 
 Color of chip.
 
-0 - white chip.
-1 - black chip.
+* 0 - white chip.
+* 1 - black chip.
+
+####  <a id = "turn"> Turn</a>
+
+Boolean.
+
+* true - my turn.
+
+* false - opponent's turn.
