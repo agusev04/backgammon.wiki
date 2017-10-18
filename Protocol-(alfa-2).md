@@ -3,45 +3,40 @@
 
 ### 1.1. Request: Enter
 
-To enter game client side send EnterMessage JSON object
+To enter game client side send Enter JSON object
 
 #### Parameters:
 * <a href = "#cl_nm">CLASS_NAME </a>
 * <a href = "#uName">myUserName </a>
+
+
+Example:  {"CLASS_NAME": "GameState", "myUserName": "Ivan"}
+
+{"CLASS_NAME": "Enter", "userName": "Ivan", "myPositions": [ 103, 305, 2404, 2103], "enemyPositions":[ 403, 905, 1803, 1604] , "cubeValues": 0, "color": 0}
+
+### 1.2. Response: <a id="gs">GameState</a>
+
+#### Parameters:
+
+* <a href = "#cl_nm">CLASS_NAME</a>
 * <a href = "#poss">myPositions </a>
 * <a href = "#poss">enemyPositions </a>
 * <a href = "#cube">cubeValues </a>
 * <a href = "#col">color </a>
 
-Example:
+Example: {"CLASS_NAME": "GameState", "myPositions": [ 103, 305, 2404, 2103 ], "enemyPositions":[ 403, 905, 1803, 1604 ] , "cubeValues": 0, "color": 0}
 
-{"CLASS_NAME": "EnterMessege", "userName": "Ivan", "myPositions": [ 103, 305, 2404, 2103], "enemyPositions":[ 403, 905, 1803, 1604] , "cubeValues": 0, "color": 0}
-
-### 1.2. Response: <a id="gs">GameState</a>
+### 1.3. Response: GameStart
 
 Server change state and send name of opponent.
 
 #### Parameters:
-
 * <a href = "#cl_nm">CLASS_NAME</a>
 * <a href = "#uNmae">enemyUserName</a>
 
-
 Example:
 
-{"CLASS_NAME": "GameState", } 
-
-### 1.3. Response: GameStart
-
-Server send to users name's opponent.
-
-#### Parameters:
-* <a href = "#cl_nm">CLASS_NAME</a>
-* <a href = "#uName">userName </a>
-
-Example:
-
-{"CLASS_NAME":"GameStart", "userName":"Bill"} 
+{"CLASS_NAME":"GameStart", "enemyUserName":"Bill"} 
 
 ## 2. Game
 
@@ -110,7 +105,7 @@ Exapmle:
 
 {"CLASS_NAME":"ChangeTable", "Positions": 306} 
 
-### 2.3. Response: FinalMessage
+### 2.3. Response: Final
 
 #### Parameters:
 
@@ -119,11 +114,11 @@ Exapmle:
 
 Exapmle:
 
-{"CLASS_NAME":"FinalMessage", "userName": "Bill"} 
+{"CLASS_NAME":"Final", "userName": "Bill"} 
 
 ## 3. New game
 
-### 3.1 Request: SolutionMessage
+### 3.1 Request: Solution
 
 #### Parameters:
 
@@ -132,7 +127,7 @@ Exapmle:
 
 Exapmle:
 
-{"CLASS_NAME":"SolutionMessage", "solution": yes} 
+{"CLASS_NAME":"Solution", "solution": yes} 
 
 ### 3.2 Response: <a href="#gs">GameState</a>
 
