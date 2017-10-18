@@ -11,7 +11,7 @@ To enter game client side send EnterMessage JSON object
 * <a href = "#poss">myPositions </a>
 * <a href = "#poss">enemyPositions </a>
 * <a href = "#cube">cubeValues </a>
-* color
+* <a href = "#col">color </a>
 
 Example:
 
