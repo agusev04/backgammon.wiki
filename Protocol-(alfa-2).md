@@ -17,13 +17,13 @@ Example:  {"CLASS_NAME": "GameState", "myUserName": "Ivan"}
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* <a href = "#poss">myPositions </a>
-* <a href = "#poss">enemyPositions </a>
+* <a href = "#poss">whitePositions </a>
+* <a href = "#poss">blackPositions </a>
 * <a href = "#cube">cubeValues </a>
 * <a href = "#col">color </a>
 * <a href = "#turn">turn </a>
 
-Example: {"CLASS_NAME": "GameState", "myPositions": [ 103, 305, 2404, 2103 ], "enemyPositions":[ 403, 905, 1803, 1604 ] , "cubeValues": 0, "color": 0, "turn": true}
+Example: {"CLASS_NAME": "GameState", "whitePositions": [ 103, 305, 2404, 2103 ], "blackPositions":[ 403, 905, 1803, 1604 ] , "cubeValues": 0, "color": 0, "turn": "Ivan"}
 
 ### 1.3. Response: GameStart
 
@@ -87,7 +87,7 @@ Client side send old and new chip's position
 * <a href = "#cl_nm">CLASS_NAME</a>
 * <a href ="#posPos"> Positions </a>
 
-Exapmle:
+Example:
 
 {"CLASS_NAME":"MoveChip", "Positions": 306}
 
@@ -104,7 +104,7 @@ Exapmle:
 
 {"CLASS_NAME":"ChangeTable", "Positions": 306} 
 
-### 2.3. Response: Final
+### 2.6. Response: Final
 
 #### Parameters:
 
@@ -115,6 +115,14 @@ Exapmle:
 
 {"CLASS_NAME":"Final", "userName": "Bill"} 
 
+### 2.5. Response: Error
+Шmpossible action
+
+* <a href = "#cl_nm">CLASS_NAME</a>
+
+Example:
+
+{"CLASS_NAME":"Error"}
 ## 3. New game
 
 ### 3.1 Request: Solution
@@ -201,8 +209,4 @@ Color of chip.
 
 ####  <a id = "turn"> Turn</a>
 
-Boolean.
-
-* true - my turn.
-
-* false - opponent's turn.
+String. Containe name of mover.
