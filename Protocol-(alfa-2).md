@@ -100,11 +100,28 @@ Server send to client side table's changes. Client side moves chip.
 * <a href = "#cl_nm">CLASS_NAME</a>
 * <a href = "#posPos">Positions</a>
 
-Exapmle:
+Example:
 
 {"CLASS_NAME":"ChangeTable", "Positions": 306} 
 
-### 2.6. Response: Final
+### 2.6 Response: YourTurn
+
+#### Parametrs:
+
+* <a href = "#cl_nm">CLASS_NAME</a>
+
+{"CLASS_NAME":"YourTurn"} 
+
+### 2.7 Response: OpponentTurn
+
+#### Parametrs:
+
+* <a href = "#cl_nm">CLASS_NAME</a>
+
+{"CLASS_NAME":"OpponentTurn"} 
+
+
+### 2.8. Response: Final
 
 #### Parameters:
 
@@ -115,8 +132,8 @@ Exapmle:
 
 {"CLASS_NAME":"Final", "userName": "Bill"} 
 
-### 2.5. Response: Error
-Шmpossible action
+### 2.9. Response: Error
+Impossible action
 
 * <a href = "#cl_nm">CLASS_NAME</a>
 
