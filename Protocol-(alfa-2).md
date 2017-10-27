@@ -22,8 +22,9 @@ Example:  {"CLASS_NAME": "GameState", "myUserName": "Ivan"}
 * <a href = "#cube">cubeValues </a>
 * <a href = "#col">color </a>
 * <a href = "#turn">turn </a>
+* tableName
 
-Example: {"CLASS_NAME": "GameState", "whitePositions": [ 103, 305, 2404, 2103 ], "blackPositions":[ 403, 905, 1803, 1604 ] , "cubeValues": 0, "color": 0, "turn": "Ivan"}
+Example: {"CLASS_NAME": "GameState", "whitePositions": [ 103, 305, 2404, 2103 ], "blackPositions":[ 403, 905, 1803, 1604 ] , "cubeValues": 0, "color": 0, "turn": "Ivan", "tableName":"BILLs backgammon table created"}
 
 ### 1.3. Response: GameStart
 
@@ -136,10 +137,12 @@ Exapmle:
 Impossible action
 
 * <a href = "#cl_nm">CLASS_NAME</a>
+* cod
+* message
 
 Example:
 
-{"CLASS_NAME":"Error"}
+{"CLASS_NAME":"Error", "cod":"2", "message":"you can not throw cubes"}
 ## 3. New game
 
 ### 3.1 Request: Solution
