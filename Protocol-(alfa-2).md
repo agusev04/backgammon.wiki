@@ -235,7 +235,7 @@ String. Containe name of mover.
 
 ### 5.1 Request: TestThrowCube
 
-Answer on this request is <a href = "Resp_PossPos">PossiblePosition </a>.
+Answer on this request is <a href = "#Resp_PossPos">PossiblePosition </a>.
 This request cancel throwing dices on server and specifies the cube values for calculation of possible position.
 #### Parametrs:
 
