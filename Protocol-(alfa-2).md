@@ -75,7 +75,7 @@ Send to client side possible positions
 
 Exapmle:
 
-{"CLASS_NAME":"PossiblePositions", "positionQuantity": 4, "possiblePositions": [ [504],[405],[609], [2023] ]}
+{"CLASS_NAME":"PossiblePositions", "positionQuantity": 4, "possiblePositions": [ 504,407,609, 2023 ]}
 
 ### 2.4.Request: MoveChip
 
