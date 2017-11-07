@@ -63,7 +63,7 @@ Example:
 
 {"CLASS_NAME": "CubeValue", "cubeValues":56}
 
-### 2.3. Response: PossiblePositions
+### 2.3. <a id = "Resp_PossPos">Response: PossiblePositions </a>
 
 Send to client side possible positions
 
@@ -137,12 +137,12 @@ Exapmle:
 Impossible action
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* cod
+* code
 * message
 
 Example:
 
-{"CLASS_NAME":"Error", "cod":"2", "message":"you can not throw cubes"}
+{"CLASS_NAME":"Error", "code":"2", "message":"you can not throw cubes"}
 ## 3. New game
 
 ### 3.1 Request: Solution
@@ -188,7 +188,7 @@ General form: XXYY
 
 * YY - quantity.
 
-#### <a id="cube"> cubeValueS</a> 
+#### <a id="cube"> cubeValues</a> 
 
 Whole two-valued number.
 
@@ -230,3 +230,16 @@ Color of chip.
 ####  <a id = "turn"> Turn</a>
 
 String. Containe name of mover.
+
+## 5. Support messages
+
+### 5.1 Request: TestThrowCube
+
+Answer on this request is <a href = "Resp_PossPos">PossiblePosition </a>.
+This request cancel throwing dices on server and specifies the cube values for calculation of possible position.
+#### Parametrs:
+
+* <a href = "#cl_nm">CLASS_NAME</a>
+* <a href = "#cube"> cubeValues</a> 
+
+{"CLASS_NAME":"TestThrowCube", "cubeValues":56} 
