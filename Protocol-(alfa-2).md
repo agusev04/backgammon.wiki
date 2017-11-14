@@ -8,7 +8,15 @@
 * <a id="gs">GameState</a>
 * Change[]
 
-Example:  {"changeArrayList":[{"enemyUserName":"Sam"}]}
+Example: 
+
+Такое сообщение отправляется первому пользователю, когда заходит второй игрок, и сигнализирует о начале игры
+
+ {"changeArrayList":[{"enemyUserName":"Sam"}]}
+
+Такое сообщение отправляется второму игроку, когда он заходит, сообщение уже содержит имя первого игрока, что говорит о начале игры.
+{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17,"quantity":3},{"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8,"quantity":3},{"position":13,"quantity":5},{"position":24,"quantity":2}],"cubeValue":0,"color":"b","tableName":"Toms backgammon table created","turn":""},"changeArrayList":[{"enemyUserName":"Tom"}]}
+
 
 ## 1. Entering to game.
 
