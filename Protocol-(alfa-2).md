@@ -4,11 +4,11 @@
 
 На любой запрос клиента, ему приходит данное сообщение, которое содержит определенные изменения игры, находящиеся в Change
 
-####Параметры:
+#### Параметры:
 * <a id="gs">GameState</a>
 * Change[]
 
-Example:  {"CLASS_NAME": "PackageMessage", {"enamyUserName": "Ivan"}}
+Example:  {"changeArrayList":[{"enemyUserName":"Sam"}]}
 
 ## 1. Entering to game.
 
@@ -27,7 +27,6 @@ Example:  {"CLASS_NAME": "Enter", "myUserName": "Ivan"}
 
 #### Parameters:
 
-* <a href = "#cl_nm">CLASS_NAME</a>
 * <a href = "#poss">whitePositions </a>
 * <a href = "#poss">blackPositions </a>
 * <a href = "#cube">cubeValues </a>
@@ -43,12 +42,18 @@ Example:
 Server change state and send name of opponent.
 
 #### Parameters:
-* <a href = "#cl_nm">CLASS_NAME</a>
+
 * <a href = "#uNmae">enemyUserName</a>
 
 Example:
 
+Отправляется второму игроку: 
+
 {"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17,"quantity":3},{"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8,"quantity":3},{"position":13,"quantity":5},{"position":24,"quantity":2}],"cubeValue":0,"color":"b","tableName":"11s backgammon table created","turn":""},"changeArrayList":[{"enemyUserName":"11"}]}
+
+Отправляется первому игроку:
+
+{"changeArrayList":[{"enemyUserName":"Sam"}]}
 
 ## 2. Game
 
