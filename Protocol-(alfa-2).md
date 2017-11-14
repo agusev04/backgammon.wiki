@@ -1,16 +1,27 @@
+## 0. Структура ответа
+
+### PackageMessage
+
+На любой запрос клиента, ему приходит данное сообщение, которое содержит определенные изменения игры, находящиеся в Change
+
+####Параметры:
+* <a id="gs">GameState</a>
+* Change[]
+
+Example:  {"CLASS_NAME": "PackageMessage", {"enamyUserName": "Ivan"}}
+
 ## 1. Entering to game.
 
+### 1.1. Action: Enter
 
-### 1.1. Request: Enter
-
-To enter game client side send Enter JSON object
+Клиент отправляет данный запрос для входа в игру
 
 #### Parameters:
 * <a href = "#cl_nm">CLASS_NAME </a>
 * <a href = "#uName">myUserName </a>
 
 
-Example:  {"CLASS_NAME": "GameState", "myUserName": "Ivan"}
+Example:  {"CLASS_NAME": "Enter", "myUserName": "Ivan"}
 
 ### 1.2. Response: <a id="gs">GameState</a>
 
@@ -24,9 +35,10 @@ Example:  {"CLASS_NAME": "GameState", "myUserName": "Ivan"}
 * <a href = "#turn">turn </a>
 * tableName
 
-Example: {"CLASS_NAME": "GameState", "whitePositions": [ 103, 305, 2404, 2103 ], "blackPositions":[ 403, 905, 1803, 1604 ] , "cubeValues": 0, "color": 0, "turn": "Ivan", "tableName":"BILLs backgammon table created"}
+Example:
+{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17, "quantity":3},{"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8, "quantity":3}, {"position":13,"quantity":5}, "position":24,"quantity":2}], "cubeValue":0, "color":"w","tableName": "11s backgammon table created" ,"turn":""},"changeArrayList":[]}
 
-### 1.3. Response: GameStart
+### 1.3. Change: GameStart
 
 Server change state and send name of opponent.
 
@@ -36,7 +48,7 @@ Server change state and send name of opponent.
 
 Example:
 
-{"CLASS_NAME":"GameStart", "enemyUserName":"Bill"} 
+{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17,"quantity":3},{"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8,"quantity":3},{"position":13,"quantity":5},{"position":24,"quantity":2}],"cubeValue":0,"color":"b","tableName":"11s backgammon table created","turn":""},"changeArrayList":[{"enemyUserName":"11"}]}
 
 ## 2. Game
 
@@ -50,18 +62,17 @@ Example:
 
 {"CLASS_NAME":"ThrowCube"}
 
-### 2.2 Response: CubeValue
+### 2.2 Change: CubeValue
 
 Send clients cube's value.
 
 #### Parameters:
 
-* <a href = "#cl_nm">CLASS_NAME</a>
 * <a href = "#cube"> cubeValues</a>
 
 Example:
 
-{"CLASS_NAME": "CubeValue", "cubeValues":56}
+{"changeArrayList":[{"cubeValues":11}]}
 
 ### 2.3. <a id = "Resp_PossPos">Response: PossiblePositions </a>
 
@@ -69,19 +80,17 @@ Send to client side possible positions
 
 #### Parameters:
 
-* <a href = "#cl_nm">CLASS_NAME</a>
 * positionQuantity
 * <a href="#posPos">possiblePositions</a>
 
 Exapmle:
 
-{"CLASS_NAME":"PossiblePositions", "positionQuantity": 4, "possiblePositions": [ 504,407,609, 2023 ]}
+{"changeArrayList":[{"cubeValues":11},{"possiblePositions":[{"from":1,"to":2},{"from":1,"to":3},{"from":1,"to":4},{"from":1,"to":5},{"from":12,"to":14},{"from":12,"to":15},{"from":12,"to":16},{"from":17,"to":18},{"from":17,"to":19},{"from":17,"to":20},{"from":17,"to":21},{"from":19,"to":20},{"from":19,"to":21},{"from":19,"to":22},{"from":19,"to":23}],"positionQuantity":15}]}
 
-### 2.4.Request: MoveChip
+
+### 2.4.Request: MoveAction
 
 Client side send old and new chip's position
-
- //как ведет себя клиент игрока, который ходит? он меняет игровое поле у себя или ждет изменений от сервера?????
 
 #### Parameters:
 
@@ -90,9 +99,9 @@ Client side send old and new chip's position
 
 Example:
 
-{"CLASS_NAME":"MoveChip", "Positions": 306}
+{"CLASS_NAME":"MoveAction", "from": 3, "to":6}
 
-### 2.5. Response: ChangeTable
+### 2.5. Response: Move
 
 Server send to client side table's changes. Client side moves chip.
 
@@ -103,23 +112,7 @@ Server send to client side table's changes. Client side moves chip.
 
 Example:
 
-{"CLASS_NAME":"ChangeTable", "Positions": 306} 
-
-### 2.6 Response: YourTurn
-
-#### Parametrs:
-
-* <a href = "#cl_nm">CLASS_NAME</a>
-
-{"CLASS_NAME":"YourTurn"} 
-
-### 2.7 Response: OpponentTurn
-
-#### Parametrs:
-
-* <a href = "#cl_nm">CLASS_NAME</a>
-
-{"CLASS_NAME":"OpponentTurn"} 
+{"changeArrayList":[{"from":3, "to":6}]}
 
 
 ### 2.8. Response: Final
@@ -128,12 +121,13 @@ Example:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
 * <a href = "#uName"> userName </a>: name of winner 
+* color
 
 Exapmle:
 
-{"CLASS_NAME":"Final", "userName": "Bill"} 
+{"changeArrayList":[{"Name":"Ivan", "color":"w"}]}
 
-### 2.9. Response: Error
+### 2.9. Response: ErrorMessage
 Impossible action
 
 * <a href = "#cl_nm">CLASS_NAME</a>
@@ -142,21 +136,8 @@ Impossible action
 
 Example:
 
-{"CLASS_NAME":"Error", "code":"2", "message":"you can not throw cubes"}
+{"CLASS_NAME":"ErrorMessage", "code":"2", "message":"you can not throw cubes"}
 ## 3. New game
-
-### 3.1 Request: Solution
-
-#### Parameters:
-
-* <a href = "#cl_nm">CLASS_NAME</a>
-* solution: boolean
-
-Exapmle:
-
-{"CLASS_NAME":"Solution", "solution": true} 
-
-### 3.2 Response: <a href="#gs">GameState</a>
 
 ## 4. Elements
 
@@ -166,7 +147,7 @@ String.
 
 Define information about sent message.
 
-Name of response/request is identically to value in CLASS_NAME field.
+Name of request is identically to value in CLASS_NAME field.
 
 Server use this field for parsing JSON object.
 
@@ -178,15 +159,8 @@ Name of the user.
 
 #### <a id="poss"> Positon and chips </a>
 
-Array of whole three- or two-valued numbers.
-
-Number contain information about quantity of chips in concrete field
-
-General form: XXYY
-
-* XX - <a href="#pos">position </a> (field).
-
-* YY - quantity.
+* position - number of cell
+* quantity - of chips in the cell
 
 #### <a id="cube"> cubeValues</a> 
 
@@ -196,40 +170,30 @@ Number contain information about values on cubes: first numeral is first cube's 
 
 #### <a id="pos"> Position </a>
 
-Whole number from 0 to 27:
+Whole number from 0 to 25:
 
-0 - white end point.
+0 - white wait point.
 
-25 - black end point.
+25 - black wait point.
 
-26 - white wait point.
-
-27 - black wait point
+Для вывода фишки из игры клиент должен отправить фишку в противоположный по цвету wait point
 
 #### <a id = "posPos"> Positions </a>
 
-Array of whole four-valued of three-valued numbers.
+* <a href= "#pos">from</a> - первая позиция
+* <a href= "#pos">to</a> - последующая позиция
 
-Number contain information about values of move. first two numeral is old position, second two numeral is new position.
 
-General form: XXYY
 
-* XX - old <a href= "#pos">position</a>.
-
-* YY - new <a href = "#pos">position</a>.
-
-Example: 504: old position - 5, new position - 4.
 
 #### <a id = "col"> Color </a>
 
 Color of chip.
 
-* 0 - white chip.
-* 1 - black chip.
+* w - white chip.
+* b - black chip.
 
-####  <a id = "turn"> Turn</a>
 
-String. Containe name of mover.
 
 ## 5. Support messages
 
