@@ -215,27 +215,51 @@ RESPONSE - отправляется тому, кто отправил запро
 ASYNCHRONOUS MESSAGE - отправляется второму игроку.
 
 REQUEST:{"myUserName":"11","CLASS_NAME":"Enter"}
+
 RESPONSE:{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17,"quantity":3}, {"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8,"quantity":3}, {"position":13,"quantity":5},{"position":24,"quantity":2}], "cubeValue":0,"color":"w", "tableName":"11s backgammon table created","turn":""},"changeArrayList":[]}
+
 REQUEST:{"myUserName":"user 2","CLASS_NAME":"Enter"}
+
 SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"enemyUserName":"user 2"}]}
+
 RESPONSE:{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17,"quantity":3}, {"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8,"quantity":3},{"position":13,"quantity":5},{"position":24,"quantity":2}],"cubeValue":0,"color":"b" ,"tableName":"11s backgammon table created","turn":""},"changeArrayList":[{"enemyUserName":"11"}]}
+
 REQUEST:{"cubeValue":12,"CLASS_NAME":"TestThrowCube"}
+
 TestThrowCube: Player 11 ask to calculate possible position for values 1 and 2
+
 SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"cubeValues":12},{"code":2,"activePlayerName":"11"}]} // неактивному игроку пришла инфа о том, чей ход, и значения кубиков
+
 RESPONSE:{"changeArrayList":[{"cubeValues":12},{"code":2,"activePlayerName":"11"}]} // активному игроку пришла инфа о том, чей ход, и значения кубиков
+
 REQUEST:{"from":1,"to":2,"CLASS_NAME":"MoveAction"}
+
 SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[null,{"from":1,"to":2}]} // неактивному игроку пришла инфа перемещениях активного
+
 RESPONSE:{"changeArrayList":[null]}
+
 REQUEST:{"from":2,"to":4,"CLASS_NAME":"MoveAction"}
+
 SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"code":1,"activePlayerName":"user 2"},{"from":2,"to":4}]} //неактивному игроку пришла инфа о том, чей ход, и перемещение фишек
+
 RESPONSE:{"changeArrayList":[{"code":1,"activePlayerName":"user 2"}]} //активному игроку пришла инфа о том, чей ход
+
 REQUEST:{"cubeValue":23,"CLASS_NAME":"TestThrowCube"}
+
 TestThrowCube: Player user 2 ask to calculate possible position for values 2 and 3
+
 SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"cubeValues":23},{"code":2,"activePlayerName":"user 2"}]}
+
 RESPONSE:{"changeArrayList":[{"cubeValues":23},{"code":2,"activePlayerName":"user 2"}]}
+
 REQUEST:{"from":1,"to":3,"CLASS_NAME":"MoveAction"}
+
 SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[null,{"from":1,"to":3}]}
+
 RESPONSE:{"changeArrayList":[null]}
+
 REQUEST:{"from":1,"to":5,"CLASS_NAME":"MoveAction"}
+
 SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"code":1,"activePlayerName":"11"},{"from":1,"to":5}]}
+
 RESPONSE:{"changeArrayList":[{"code":1,"activePlayerName":"11"}]}
