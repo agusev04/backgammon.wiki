@@ -220,18 +220,18 @@ GameError
 
 Игровые ошибки
 
-*UNKNOWN_REQUEST - (0, "Unknown request"); Неизвестный запрос
-*INCORRECT_REQUEST - (1, "Incorrect request"); Некорректный запрос
-*UNABLE_THROW_DICES - (2, "You can not throw dices now"); Вы не можете бросить кости сейчас
-*UNABLE_TURN - (3, "It is not your turn now"); Сейчас не ваш ход
-*UNABLE_MOVE - (4, "You can not do this move"); Вы не можете сделать этот ход
+* UNKNOWN_REQUEST - (0, "Unknown request"); Неизвестный запрос
+* INCORRECT_REQUEST - (1, "Incorrect request"); Некорректный запрос
+* UNABLE_THROW_DICES - (2, "You can not throw dices now"); Вы не можете бросить кости сейчас
+* UNABLE_TURN - (3, "It is not your turn now"); Сейчас не ваш ход
+* UNABLE_MOVE - (4, "You can not do this move"); Вы не можете сделать этот ход
 
 Состояния:
 
-*waiting_turn - 0 - ожидание хода
-*waiting_throw_dice - 1 - ожидание броска кубика
-*waiting_move_chip - 2 - ожидание перемещения фишки
-*the_final - 3 - конец игры
+* waiting_turn - 0 - ожидание хода
+* waiting_throw_dice - 1 - ожидание броска кубика
+* waiting_move_chip - 2 - ожидание перемещения фишки
+* the_final - 3 - конец игры
     
 
 
