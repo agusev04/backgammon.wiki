@@ -183,11 +183,11 @@ Number contain information about values on cubes: first numeral is first cube's 
 
 Whole number from 0 to 25:
 
-0 - white wait point.
+0 - бар для белых фишек - white wait point.
 
-25 - black wait point.
+25 - бар для черных фишек - black wait point.
 
-Для вывода фишки из игры клиент должен отправить фишку в противоположный по цвету wait point
+Для вывода фишки из игры клиент должен отправить фишку в противоположный по цвету бар (wait point)
 
 #### <a id = "posPos"> Positions </a>
 
@@ -204,6 +204,23 @@ Color of chip.
 * w - white chip.
 * b - black chip.
 
+GameError
+
+Игровые ошибки
+
+*UNKNOWN_REQUEST - (0, "Unknown request"); Неизвестный запрос
+*INCORRECT_REQUEST - (1, "Incorrect request"); Некорректный запрос
+*UNABLE_THROW_DICES - (2, "You can not throw dices now"); Вы не можете бросить кости сейчас
+*UNABLE_TURN - (3, "It is not your turn now"); Сейчас не ваш ход
+*UNABLE_MOVE - (4, "You can not do this move"); Вы не можете сделать этот ход
+
+Состояния:
+
+*waiting_turn - 0 - ожидание хода
+*waiting_throw_dice - 1 - ожидание броска кубика
+*waiting_move_chip - 2 - ожидание перемещения фишки
+*the_final - 3 - конец игры
+    
 
 
 ## 5. Support messages
