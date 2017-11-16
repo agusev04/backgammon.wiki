@@ -141,11 +141,18 @@ Impossible action
 Example:
 
 {"CLASS_NAME":"ErrorMessage", "code":"2", "message":"you can not throw cubes"}
+
+### 2.10 Change: ChangeState 
+Передает имя и состояние активного игрока.
+
+Example:
+{"CLASS_NAME":"ChangeState", name "Sam" condition "2"}
+
 ## 3. New game
 
 ## 4. Elements
 
-#### <a id="cl_nm">CLASS_NAME </a>
+### <a id="cl_nm">CLASS_NAME </a>
 
 String.
 
