@@ -52,10 +52,11 @@ Example:  {"CLASS_NAME": "Enter", "myUserName": "Ivan"}
 * <a href = "#cube">cubeValues </a>
 * <a href = "#col">color </a>
 * <a href = "#turn">turn </a>
+* <a href = "#stateChange">stateChange </a>
 * tableName
 
 Example:
-{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17, "quantity":3},{"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8, "quantity":3}, {"position":13,"quantity":5}, "position":24,"quantity":2}], "cubeValue":0, "color":"w","tableName": "11s backgammon table created" ,"turn":""},"changeArrayList":[]}
+{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17, "quantity":3},{"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8, "quantity":3}, {"position":13,"quantity":5}, "position":24,"quantity":2}], "cubeValue":0, "color":"w","tableName": "11s backgammon table created" ,"turn":"", stateChange='StateChange{activePlayerCode=0, activePlayerName='11'},"changeArrayList":[]}
 
 ### 1.3. Change: GameStart
 
