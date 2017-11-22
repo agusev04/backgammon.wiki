@@ -226,6 +226,9 @@ GameError
 * UNABLE_THROW_DICES - (2, "You can not throw dices now"); Вы не можете бросить кости сейчас
 * UNABLE_TURN - (3, "It is not your turn now"); Сейчас не ваш ход
 * UNABLE_MOVE - (4, "You can not do this move"); Вы не можете сделать этот ход
+* INCORRECT_NAME - (5, "You can not choose this name"); Вы не можете выбрать это имя
+* PLAYER_CAME_OUT - (6, "Your opponent came out"); Ваш оппонент вышел 
+* CANT_REENTER - (7, "You can not re-enter"); Вы не можете повторно отправить Enter
 
 Состояния:
 
