@@ -1,14 +1,16 @@
 Описание работы приложения:
 
 Клиент отправляет серверу Enter;
+
 Сервер отправляет клиенту GameState
-    - Action
-    - бросок кубика
-    - Возможные ходы
-    - Перемещение фишек
-    - Ошибки (если имеются)
-    - Оповещения о состояниях активного игрока
-    - Сообщение о победителе
+
+* Action
+* бросок кубика
+* Возможные ходы
+* Перемещение фишек
+* Ошибки (если имеются)
+* Оповещения о состояниях активного игрока
+* Сообщение о победителе
 
 ## 0. Структура ответа
 
@@ -27,6 +29,7 @@ Example:
  {"changeArrayList":[{"enemyUserName":"Sam"}]}
 
 Такое сообщение отправляется второму игроку, когда он заходит, сообщение уже содержит имя первого игрока, что говорит о начале игры.
+
 {"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17,"quantity":3},{"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8,"quantity":3},{"position":13,"quantity":5},{"position":24,"quantity":2}],"cubeValue":0,"color":"b","tableName":"Toms backgammon table created","turn":""},"changeArrayList":[{"enemyUserName":"Tom"}]}
 
 
@@ -217,7 +220,7 @@ Color of chip.
 * w - white chip.
 * b - black chip.
 
-GameError
+#### GameError
 
 Игровые ошибки
 
@@ -230,7 +233,7 @@ GameError
 * PLAYER_CAME_OUT - (6, "Your opponent came out"); Ваш оппонент вышел 
 * CANT_REENTER - (7, "You can not re-enter"); Вы не можете повторно отправить Enter
 
-Состояния:
+#### Состояния:
 
 * waiting_turn - 0 - ожидание хода
 * waiting_throw_dice - 1 - ожидание броска кубика
