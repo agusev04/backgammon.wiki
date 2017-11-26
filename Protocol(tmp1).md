@@ -117,10 +117,11 @@ Client side send old and new chip's position
 
 * <a href = "#cl_nm">CLASS_NAME</a>
 * <a href ="#posPos"> Positions </a>
+* cubeValue
 
 Example:
 
-{"CLASS_NAME":"MoveAction", "from": 3, "to":6}
+{"CLASS_NAME":"MoveAction", "from": 3, "to":6, 'cubeValue': 3}
 
 ### 2.5. Response: Move
 
@@ -134,8 +135,13 @@ Example:
 
 {"changeArrayList":[{"from":3, "to":6}]}
 
+### 2.6. Response: PossiblePosition
 
-### 2.8. Response: Final
+{"changeArrayList":[null,{"moves":[{"from":1,"to":7,"CLASS_NAME":"Move"},{"from":12,"to":18,"CLASS_NAME":"Move"},{"from":17,"to":23,"CLASS_NAME":"Move"}],"movesQuantity":3,"CLASS_NAME":"PossibleMoves"}],"CLASS_NAME":"PackageMessage"}
+
+
+
+### 2.7. Response: Final
 
 #### Parameters:
 
@@ -147,7 +153,7 @@ Exapmle:
 
 {"changeArrayList":[{"Name":"Ivan", "color":"w"}]}
 
-### 2.9. Response: ErrorMessage
+### 2.8. Response: ErrorMessage
 Impossible action
 
 * <a href = "#cl_nm">CLASS_NAME</a>
@@ -158,11 +164,11 @@ Example:
 
 {"CLASS_NAME":"ErrorMessage", "code":"2", "message":"you can not throw cubes"}
 
-### 2.10 Change: ChangeState 
-Передает имя и состояние активного игрока.
+### 2.9 Change: ChangeState 
+Передает цвет, имя и состояние активного игрока.
 
 Example:
-{"CLASS_NAME":"ChangeState", name "Sam" condition "2"}
+{"activePlayerCode":2,"activePlayerName":"Player1","activePlayerColor":"w","CLASS_NAME":"StateChange"}
 
 ## 3. New game
 
