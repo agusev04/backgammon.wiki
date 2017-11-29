@@ -116,12 +116,12 @@ Client side send old and new chip's position
 #### Parameters:
 
 * <a href = "#cl_nm">CLASS_NAME</a>
-* <a href ="#posPos"> Positions </a>
+* <a href ="#posPos"> from </a>
 * cubeValue
 
 Example:
 
-{"CLASS_NAME":"MoveAction", "from": 3, "to":6, 'cubeValue': 3}
+{"CLASS_NAME":"MoveAction", "from": 3, 'cubeValue': 3}
 
 ### 2.5. Response: Move
 
