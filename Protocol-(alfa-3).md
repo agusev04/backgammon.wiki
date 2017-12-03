@@ -209,7 +209,7 @@ Example:
 {"changeArrayList":[{"from":3, "to":6}]}
 
 
-### 4.6. <a id = "cCounter> ChipCounter </a>
+### 4.6. <a id = "cCounter"> ChipCounter </a>
 
 #### Parameters:
 
