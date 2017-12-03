@@ -340,56 +340,70 @@ Response changes:
 
 ## 7. Пример общения:
 
-RESPONSE - отправляется тому, кто отправил запрос
+Enter: user1name tries to connect
 
-ASYNCHRONOUS MESSAGE - отправляется второму игроку.
+Enter: SERVER SENT TO user1name: PackageMessage{gameState=GameState{whitePositions=[ChipsPosition{position=1, quantity=2, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=12, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=17, quantity=3, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=19, quantity=5, CLASS_NAME='ChipsPosition'}], blackPositions=[ChipsPosition{position=6, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=8, quantity=3, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=13, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=24, quantity=2, CLASS_NAME='ChipsPosition'}], cubeValue=0, color=w, tableName='user1names backgammon table created', turn='', stateChange='StateChange{activePlayerName: user1name, activePlayerCode: 0, turnSkipped: false, CLASS_NAME: StateChange}', CLASS_NAME='GameState'}, changeArrayList=[], CLASS_NAME='PackageMessage'}
 
-REQUEST:{"myUserName":"11","CLASS_NAME":"Enter"}
+Enter: user2name tries to connect
 
-RESPONSE:{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17,"quantity":3}, {"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8,"quantity":3}, {"position":13,"quantity":5},{"position":24,"quantity":2}], "cubeValue":0,"color":"w", "tableName":"11s backgammon table created","turn":""},"changeArrayList":[]}
+Enter: SERVER SENT TO user2name: PackageMessage{gameState=GameState{whitePositions=[ChipsPosition{position=1, quantity=2, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=12, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=17, quantity=3, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=19, quantity=5, CLASS_NAME='ChipsPosition'}], blackPositions=[ChipsPosition{position=6, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=8, quantity=3, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=13, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=24, quantity=2, CLASS_NAME='ChipsPosition'}], cubeValue=0, color=b, tableName='user1names backgammon table created', turn='', stateChange='StateChange{activePlayerName: user1name, activePlayerCode: 1, turnSkipped: false, CLASS_NAME: StateChange}', CLASS_NAME='GameState'}, changeArrayList=[GameStart{enemyUserName='user1name', CLASS_NAME='GameStart'}, StateChange{activePlayerName: user1name, activePlayerCode: 1, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
 
-REQUEST:{"myUserName":"user 2","CLASS_NAME":"Enter"}
+Player sendMessage: TO PLAYER user1name: PackageMessage{gameState=null, changeArrayList=[GameStart{enemyUserName='user2name', CLASS_NAME='GameStart'}, StateChange{activePlayerName: user1name, activePlayerCode: 1, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
 
-SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"enemyUserName":"user 2"}]}
+Enter: user3name tries to connect
 
-RESPONSE:{"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17,"quantity":3}, {"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8,"quantity":3},{"position":13,"quantity":5},{"position":24,"quantity":2}],"cubeValue":0,"color":"b" ,"tableName":"11s backgammon table created","turn":""},"changeArrayList":[{"enemyUserName":"11"}]}
+Enter: SERVER SENT TO user3name: PackageMessage{gameState=GameState{whitePositions=[ChipsPosition{position=1, quantity=2, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=12, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=17, quantity=3, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=19, quantity=5, CLASS_NAME='ChipsPosition'}], blackPositions=[ChipsPosition{position=6, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=8, quantity=3, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=13, quantity=5, CLASS_NAME='ChipsPosition'}, ChipsPosition{position=24, quantity=2, CLASS_NAME='ChipsPosition'}], cubeValue=0, color=w, tableName='user3names backgammon table created', turn='', stateChange='StateChange{activePlayerName: user3name, activePlayerCode: 0, turnSkipped: false, CLASS_NAME: StateChange}', CLASS_NAME='GameState'}, changeArrayList=[], CLASS_NAME='PackageMessage'}
 
-REQUEST:{"cubeValue":12,"CLASS_NAME":"TestThrowCube"}
+MoveAction: user1name move chip from 0 cubeValue 1
 
-TestThrowCube: Player 11 ask to calculate possible position for values 1 and 2
+MoveAction: SERVER SENT TO user1name: ErrorMessage{code=3, message='It is not your turn now'}
+TestThrowCube: SERVER SENT TO user2name: ErrorMessage{code=3, message='It is not your turn now'}
 
-SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"cubeValues":12},{"code":2,"activePlayerName":"11"}]} // неактивному игроку пришла инфа о том, чей ход, и значения кубиков
+ThrowCube: user2name is throwing dices
 
-RESPONSE:{"changeArrayList":[{"cubeValues":12},{"code":2,"activePlayerName":"11"}]} // активному игроку пришла инфа о том, чей ход, и значения кубиков
+ThrowCube: SERVER SENT TO user2name: ErrorMessage{code=3, message='It is not your turn now'}
 
-REQUEST:{"from":1,"to":2,"CLASS_NAME":"MoveAction"}
+TestThrowCube: Player user1name ask to calculate possible position for values 1 and 2
 
-SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[null,{"from":1,"to":2}]} // неактивному игроку пришла инфа перемещениях активного
+Player sendMessage: TO PLAYER user2name: PackageMessage{gameState=null, changeArrayList=[CubeValue{cubeValues=12, CLASS_NAME='CubeValue'}, StateChange{activePlayerName: user1name, activePlayerCode: 2, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
 
-RESPONSE:{"changeArrayList":[null]}
+TestThrowCube: SERVER SENT TO user1name: PackageMessage{gameState=null, changeArrayList=[CubeValue{cubeValues=12, CLASS_NAME='CubeValue'}, StateChange{activePlayerName: user1name, activePlayerCode: 2, turnSkipped: false, CLASS_NAME: StateChange}, PossibleMoves{moves=[Move{from=1, to=2, CLASS_NAME='Move'}, Move{from=17, to=18, CLASS_NAME='Move'}, Move{from=19, to=20, CLASS_NAME='Move'}, Move{from=1, to=3, CLASS_NAME='Move'}, Move{from=12, to=14, CLASS_NAME='Move'}, Move{from=17, to=19, CLASS_NAME='Move'}, Move{from=19, to=21, CLASS_NAME='Move'}], movesQuantity=7, CLASS_NAME='PossibleMoves'}], CLASS_NAME='PackageMessage'}
 
-REQUEST:{"from":2,"to":4,"CLASS_NAME":"MoveAction"}
+TestThrowCube: SERVER SENT TO user1name: ErrorMessage{code=2, message='You can not throw dices now'}
 
-SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"code":1,"activePlayerName":"user 2"},{"from":2,"to":4}]} //неактивному игроку пришла инфа о том, чей ход, и перемещение фишек
+TestThrowCube: SERVER SENT TO user2name: ErrorMessage{code=3, message='It is not your turn now'}
 
-RESPONSE:{"changeArrayList":[{"code":1,"activePlayerName":"user 2"}]} //активному игроку пришла инфа о том, чей ход
+MoveAction: user2name move chip from 0 cubeValue 1
 
-REQUEST:{"cubeValue":23,"CLASS_NAME":"TestThrowCube"}
+MoveAction: SERVER SENT TO user2name: ErrorMessage{code=3, message='It is not your turn now'}
 
-TestThrowCube: Player user 2 ask to calculate possible position for values 2 and 3
+MoveAction: user1name move chip from 1 cubeValue 3
 
-SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"cubeValues":23},{"code":2,"activePlayerName":"user 2"}]}
+MoveAction: SERVER SENT TO user1name: ErrorMessage{code=4, message='You can not do this move'}
 
-RESPONSE:{"changeArrayList":[{"cubeValues":23},{"code":2,"activePlayerName":"user 2"}]}
+MoveAction: user1name move chip from 1 cubeValue 2
 
-REQUEST:{"from":1,"to":3,"CLASS_NAME":"MoveAction"}
+Player sendMessage: TO PLAYER user2name: PackageMessage{gameState=null, changeArrayList=[Move{from=1, to=3, CLASS_NAME='Move'}, StateChange{activePlayerName: user1name, activePlayerCode: 2, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
 
-SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[null,{"from":1,"to":3}]}
+MoveAction: SERVER SENT TO user1name: PackageMessage{gameState=null, changeArrayList=[PossibleMoves{moves=[Move{from=1, to=2, CLASS_NAME='Move'}, Move{from=3, to=4, CLASS_NAME='Move'}, Move{from=17, to=18, CLASS_NAME='Move'}, Move{from=19, to=20, CLASS_NAME='Move'}], movesQuantity=4, CLASS_NAME='PossibleMoves'}, StateChange{activePlayerName: user1name, activePlayerCode: 2, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
 
-RESPONSE:{"changeArrayList":[null]}
+MoveAction: user1name move chip from 1 cubeValue 1
 
-REQUEST:{"from":1,"to":5,"CLASS_NAME":"MoveAction"}
+Player sendMessage: TO PLAYER user2name: PackageMessage{gameState=null, changeArrayList=[Move{from=1, to=2, CLASS_NAME='Move'}, StateChange{activePlayerName: user2name, activePlayerCode: 1, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
 
-SEND ASYNCHRONOUS MESSAGE {"changeArrayList":[{"code":1,"activePlayerName":"11"},{"from":1,"to":5}]}
+MoveAction: SERVER SENT TO user1name: PackageMessage{gameState=null, changeArrayList=[StateChange{activePlayerName: user2name, activePlayerCode: 1, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
 
-RESPONSE:{"changeArrayList":[{"code":1,"activePlayerName":"11"}]}
+PackageMessage: Message has not this change
+
+TestThrowCube: Player user2name ask to calculate possible position for values 5 and 6
+
+Player sendMessage: TO PLAYER user1name: PackageMessage{gameState=null, changeArrayList=[CubeValue{cubeValues=56, CLASS_NAME='CubeValue'}, StateChange{activePlayerName: user2name, activePlayerCode: 2, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
+
+TestThrowCube: SERVER SENT TO user2name: PackageMessage{gameState=null, changeArrayList=[CubeValue{cubeValues=56, CLASS_NAME='CubeValue'}, StateChange{activePlayerName: user2name, activePlayerCode: 2, turnSkipped: false, CLASS_NAME: StateChange}, PossibleMoves{moves=[Move{from=6, to=1, CLASS_NAME='Move'}, Move{from=8, to=3, CLASS_NAME='Move'}, Move{from=13, to=8, CLASS_NAME='Move'}, Move{from=8, to=2, CLASS_NAME='Move'}, Move{from=13, to=7, CLASS_NAME='Move'}, Move{from=24, to=18, CLASS_NAME='Move'}], movesQuantity=6, CLASS_NAME='PossibleMoves'}], CLASS_NAME='PackageMessage'}
+
+MoveAction: user2name move chip from 8 cubeValue 5
+
+Player sendMessage: TO PLAYER user1name: PackageMessage{gameState=null, changeArrayList=[MoveBar{color=w, from=3, CLASS_NAME='MoveBar'}, Move{from=8, to=3, CLASS_NAME='Move'}, StateChange{activePlayerName: user2name, activePlayerCode: 2, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
+
+MoveAction: SERVER SENT TO user2name: PackageMessage{gameState=null, changeArrayList=[MoveBar{color=w, from=3, CLASS_NAME='MoveBar'}, PossibleMoves{moves=[Move{from=8, to=2, CLASS_NAME='Move'}, Move{from=13, to=7, CLASS_NAME='Move'}, Move{from=24, to=18, CLASS_NAME='Move'}], movesQuantity=3, CLASS_NAME='PossibleMoves'}, StateChange{activePlayerName: user2name, activePlayerCode: 2, turnSkipped: false, CLASS_NAME: StateChange}], CLASS_NAME='PackageMessage'}
+
