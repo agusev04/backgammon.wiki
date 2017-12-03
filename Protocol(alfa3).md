@@ -60,7 +60,9 @@ Example:  {"CLASS_NAME": "Enter", "myUserName": "Ivan"}
 * <a href = "#stateChange">stateChange </a>
 * tableName
 
-Change: <a href = "#gStart">GameStart </a>
+Changes: 
+
+<a href = "#gStart">GameStart </a>
 
 Example:
 
@@ -97,7 +99,7 @@ Example:
 
 ### 2.2 Response
 
-Change: 
+Changes: 
 
 <a href = "#cValue">CubeValue</a> - обоим игрокам
 
@@ -124,7 +126,7 @@ Example:
 
 ### 2.5. Response:
 
-Change:
+Changes:
 
 <a href = "#move">Move</a> - неактивному игрока
 
@@ -275,8 +277,6 @@ Whole number from 0 to 25:
 
 25 - бар для черных фишек - black wait point.
 
-Для вывода фишки из игры клиент должен отправить фишку в противоположный по цвету бар (wait point)
-
 #### <a id = "posPos"> Positions </a>
 
 * <a href= "#pos">from</a> - первая позиция
@@ -318,7 +318,6 @@ Color of chip.
 
 ### 6.1 Request: TestThrowCube
 
-Answer on this request is <a href = "#Resp_PossPos">PossiblePosition </a>.
 This request cancel throwing dices on server and specifies the cube values for calculation of possible position.
 #### Parametrs:
 
@@ -326,6 +325,18 @@ This request cancel throwing dices on server and specifies the cube values for c
 * <a href = "#cube"> cubeValues</a> 
 
 {"CLASS_NAME":"TestThrowCube", "cubeValues":56} 
+
+### 2.2 Response
+
+Response changes: 
+
+<a href = "#cValue">CubeValue</a> - обоим игрокам
+
+<a href = "#sChange">StateChange</a> - обоим игрокам
+
+<a href = "#pMoves">PossibleMoves</a> - активному игроку
+
+
 
 ## 7. Пример общения:
 
