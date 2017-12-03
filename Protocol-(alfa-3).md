@@ -60,13 +60,13 @@ Example:  {"CLASS_NAME": "Enter", "myUserName": "Ivan"}
 * <a href = "#stateChange">stateChange </a>
 * tableName
 
-Change: GameStart
+Change: <a href = "#gStart">GameStart </a>
 
 Example:
 
 Отправляется первому игроку:
 
-<a href = "#gState">GameState </a>
+GameState
 
 {"gameState":{"whitePositions":[{"position":1,"quantity":2},{"position":12,"quantity":5},{"position":17, "quantity":3},{"position":19,"quantity":5}],"blackPositions":[{"position":6,"quantity":5},{"position":8, "quantity":3}, {"position":13,"quantity":5}, "position":24,"quantity":2}], "cubeValue":0, "color":"w","tableName": "11s backgammon table created" ,"turn":"", stateChange='StateChange{activePlayerCode=0, activePlayerName='11'},"changeArrayList":[]}
 
@@ -99,11 +99,11 @@ Example:
 
 Change: 
 
-CubeValue - обоим игрокам
+<a href = "#cValue">CubeValue</a> - обоим игрокам
 
-StateChange - обоим игрокам
+<a href = "#sChange">StateChange</a> - обоим игрокам
 
-PossibleMove - активному игроку
+<a href = "#pMoves">PossibleMoves</a> - активному игроку
 
 
 ### 2.4.Request: MoveAction
@@ -126,26 +126,15 @@ Example:
 
 Change:
 
-Move - неактивному игрока
+<a href = "#move">Move</a> - неактивному игрока
 
-StateChange - обоим игрокам
+<a href = "#sChange"> StateChange </a> - обоим игрокам
 
-PossiblePosition - активному игроку
+<a href = "#pMoves">PossibleMoves</a> - активному игроку
 
-Final - обоим игрокам
+<a href = "#final"> Final </a> - обоим игрокам
 
 moveBar - обоим игрокам
-
-
-### 2.6. Response: PossiblePosition
-
-{"changeArrayList":[null,{"moves":[{"from":1,"to":7,"CLASS_NAME":"Move"},{"from":12,"to":18,"CLASS_NAME":"Move"},{"from":17,"to":23,"CLASS_NAME":"Move"}],"movesQuantity":3,"CLASS_NAME":"PossibleMoves"}],"CLASS_NAME":"PackageMessage"}
-
-
-
-### 2.7. Response: Final
-
-
 
 ### 2.8. Response: ErrorMessage
 Impossible action
@@ -158,11 +147,6 @@ Example:
 
 {"CLASS_NAME":"ErrorMessage", "code":"2", "message":"you can not throw cubes"}
 
-### 2.9 Change: ChangeState 
-Передает цвет, имя и состояние активного игрока.
-
-Example:
-{"activePlayerCode":2,"activePlayerName":"Player1","activePlayerColor":"w","CLASS_NAME":"StateChange"}
 
 ## 3. New game
 
