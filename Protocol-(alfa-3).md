@@ -191,7 +191,7 @@ Example:
 
 * <a href = "#posPos">color</a>
 
-* <a href = "#posPos">from</a>
+* <a href = "#col">from</a>
 
 Example:
 
