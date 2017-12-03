@@ -201,7 +201,8 @@ Example:
 
 #### Parameters:
 
-* <a href = "#posPos">Positions</a>
+* <a href = "#posPos">from</a>
+* <a href = "#posPos">to</a>
 
 Example:
 
@@ -225,13 +226,13 @@ whiteChipCounter - количество выведенных из игры бе�
 
 * <a href = "#cl_nm">CLASS_NAME</a>
 * <a href = "#uName"> userName </a>: name of winner 
-* color
+* <a href = "#col">color </a>
 
 Exapmle:
 
 {"changeArrayList":[{"Name":"Ivan", "color":"w"}]}
 
-### 4.8. < a id = "pMoves">PossibleMoves</a>
+### 4.8. <a id = "pMoves"> PossibleMoves </a>
 
 {"changeArrayList":[null,{"moves":[{"from":1,"to":7,"CLASS_NAME":"Move"},{"from":12,"to":18,"CLASS_NAME":"Move"},{"from":17,"to":23,"CLASS_NAME":"Move"}],"movesQuantity":3,"CLASS_NAME":"PossibleMoves"}],"CLASS_NAME":"PackageMessage"}
 
